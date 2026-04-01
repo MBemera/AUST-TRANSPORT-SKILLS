@@ -1,0 +1,58 @@
+id: delivery-updates
+version: 0.1.0
+priority: P0
+owner: operations
+domains:
+  - logistics
+  - customer-service
+personas:
+  - dispatcher
+  - allocator
+  - customer-service
+data_sensitivity: medium
+human_review_required: true
+runtime_settings:
+  model_temperature:
+    default: 0.1
+    recommended_range: "0.0-0.2"
+  redaction_mode:
+    default: names_only
+    allowed:
+      - "off"
+      - "names_only"
+      - "full_sensitive"
+  answer_validation_mode:
+    default: tool_required_when_available
+    allowed:
+      - "tool_required_when_available"
+      - "user_supplied_only_when_no_tool"
+      - "manual_review_only"
+  external_action_mode:
+    default: draft_only
+    allowed:
+      - "none"
+      - "draft_only"
+      - "confirmed_only"
+security_controls:
+  - minimum_necessary_data
+  - low_temperature_default
+  - redact_sensitive_when_requested
+  - validate_current_information_with_tools
+  - never_guess_current_information
+  - no_unverified_operational_claims
+  - human_review_required
+  - draft_only_external_actions
+outputs:
+  - status_update_json
+  - sms_draft
+  - email_draft
+  - internal_note
+required_inputs:
+  - job_id
+  - planned_delivery_window
+  - last_known_event
+  - customer_contact_preference
+success_metrics:
+  - first_response_time_seconds
+  - eta_accuracy_minutes
+  - escalation_miss_rate

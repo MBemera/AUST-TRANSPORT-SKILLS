@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Incident Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "incident_summary",
+    "incident_time",
+    "incident_location",
+    "people_involved",
+    "injury_or_damage",
+    "possible_notifiable",
+    "missing_information",
+    "next_steps",
+    "human_review_required"
+  ],
+  "properties": {
+    "incident_summary": {
+      "type": "string"
+    },
+    "incident_time": {
+      "type": ["string", "null"]
+    },
+    "incident_location": {
+      "type": "string"
+    },
+    "people_involved": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "injury_or_damage": {
+      "type": "string"
+    },
+    "possible_notifiable": {
+      "type": "string",
+      "enum": ["yes", "no", "unknown"]
+    },
+    "missing_information": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "human_review_required": {
+      "type": "boolean"
+    }
+  }
+}

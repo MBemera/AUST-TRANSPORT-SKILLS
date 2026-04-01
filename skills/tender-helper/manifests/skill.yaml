@@ -1,0 +1,58 @@
+id: tender-helper
+version: 0.1.0
+priority: P0
+owner: commercial
+domains:
+  - tendering
+  - compliance
+personas:
+  - business-development-manager
+  - ops-manager
+  - compliance-lead
+data_sensitivity: medium
+human_review_required: true
+runtime_settings:
+  model_temperature:
+    default: 0.1
+    recommended_range: "0.0-0.2"
+  redaction_mode:
+    default: names_only
+    allowed:
+      - "off"
+      - "names_only"
+      - "full_sensitive"
+  answer_validation_mode:
+    default: tool_required_when_available
+    allowed:
+      - "tool_required_when_available"
+      - "user_supplied_only_when_no_tool"
+      - "manual_review_only"
+  external_action_mode:
+    default: draft_only
+    allowed:
+      - "none"
+      - "draft_only"
+      - "confirmed_only"
+security_controls:
+  - minimum_necessary_data
+  - low_temperature_default
+  - redact_sensitive_when_requested
+  - validate_current_information_with_tools
+  - never_guess_current_information
+  - no_unverified_compliance_claims
+  - human_review_required
+  - draft_only_external_actions
+outputs:
+  - tender_matrix_json
+  - evidence_gap_list
+  - response_outline
+  - draft_response_sections
+required_inputs:
+  - tender_document
+  - capability_pack
+  - policies
+  - insurance_documents
+success_metrics:
+  - missed_mandatory_requirement_rate
+  - tender_turnaround_time
+  - evidence_gap_visibility

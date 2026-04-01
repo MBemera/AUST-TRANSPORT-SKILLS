@@ -1,0 +1,58 @@
+id: fatigue-check
+version: 0.1.0
+priority: P1
+owner: compliance
+domains:
+  - fatigue-management
+  - rostering
+personas:
+  - allocator
+  - scheduler
+  - compliance-manager
+data_sensitivity: high
+human_review_required: true
+runtime_settings:
+  model_temperature:
+    default: 0.1
+    recommended_range: "0.0-0.2"
+  redaction_mode:
+    default: full_sensitive
+    allowed:
+      - "off"
+      - "names_only"
+      - "full_sensitive"
+  answer_validation_mode:
+    default: tool_required_when_available
+    allowed:
+      - "tool_required_when_available"
+      - "user_supplied_only_when_no_tool"
+      - "manual_review_only"
+  external_action_mode:
+    default: draft_only
+    allowed:
+      - "none"
+      - "draft_only"
+      - "confirmed_only"
+security_controls:
+  - minimum_necessary_data
+  - low_temperature_default
+  - redact_sensitive_when_requested
+  - validate_current_information_with_tools
+  - never_guess_current_information
+  - no_compliance_guarantees
+  - human_review_required
+  - draft_only_external_actions
+outputs:
+  - fatigue_risk_json
+  - risk_summary
+  - clarification_questions
+  - mitigation_checklist
+required_inputs:
+  - full_shift_pattern
+  - breaks
+  - non_driving_work
+  - start_and_finish_times
+success_metrics:
+  - fatigue_scheduling_error_rate
+  - review_turnaround_time
+  - documented_decision_rate

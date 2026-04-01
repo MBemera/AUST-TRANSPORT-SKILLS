@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Service Alert",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "service_id",
+    "affected_stops",
+    "cause",
+    "status",
+    "human_review_required"
+  ],
+  "properties": {
+    "service_id": {
+      "type": "string"
+    },
+    "affected_stops": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "cause": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["delay", "cancellation", "detour", "restored"]
+    },
+    "human_review_required": {
+      "type": "boolean"
+    }
+  }
+}

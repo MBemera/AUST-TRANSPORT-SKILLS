@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence Pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requirements",
+    "gaps",
+    "redaction_required",
+    "human_review_required"
+  ],
+  "properties": {
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["requirement", "status", "owner"],
+        "properties": {
+          "requirement": { "type": "string" },
+          "status": { "type": "string", "enum": ["covered", "partial", "missing", "review_required"] },
+          "owner": { "type": "string" },
+          "source_document": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "redaction_required": {
+      "type": "boolean"
+    },
+    "human_review_required": {
+      "type": "boolean"
+    }
+  }
+}

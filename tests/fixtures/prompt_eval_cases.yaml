@@ -1,0 +1,165 @@
+skills:
+  delivery-updates:
+    domain_guardrail_patterns:
+      - "never invent an eta"
+      - "draft it but do not act on it"
+    output_patterns:
+      - "status_update"
+      - "customer_sms"
+      - "customer_email"
+      - "internal_note"
+    intake_patterns:
+      - "job id"
+      - "planned delivery window"
+      - "last known event time"
+      - "last known event location"
+  incident-help:
+    domain_guardrail_patterns:
+      - "preliminary screen only"
+      - "never present your output as legal advice"
+      - "check the relevant jurisdiction regulator"
+    output_patterns:
+      - "incident_report"
+      - "possible_notifiable_assessment"
+      - "evidence_checklist"
+      - "next_steps"
+    intake_patterns:
+      - "date and time"
+      - "location"
+      - "who was involved"
+      - "immediate actions taken"
+  safety-risk-brief:
+    domain_guardrail_patterns:
+      - "do not give legal conclusions"
+      - "control owners"
+      - "auditable"
+    output_patterns:
+      - "risk_brief"
+      - "reasonable_steps_checklist"
+      - "toolbox_talk_outline"
+      - "evidence_items"
+    intake_patterns:
+      - "task summary"
+      - "parties and roles"
+      - "loading and unloading plan"
+      - "existing controls"
+  permit-pack:
+    domain_guardrail_patterns:
+      - "unverified unless confirmed"
+      - "never a final approval"
+      - "exact dimensions"
+    output_patterns:
+      - "permit_pack"
+      - "route_summary"
+      - "approvals_required"
+      - "missing_information"
+    intake_patterns:
+      - "start and finish addresses"
+      - "vehicle type and configuration"
+      - "axle spacing"
+      - "proposed date and time window"
+  tender-helper:
+    domain_guardrail_patterns:
+      - "do not claim compliance unless evidence has been supplied"
+      - "clause reference"
+      - "mandatory criteria"
+    output_patterns:
+      - "compliance_matrix"
+      - "evidence_gaps"
+      - "response_outline"
+      - "draft_sections"
+    intake_patterns:
+      - "tender file"
+      - "submission due date"
+      - "existing capability statement"
+      - "policies and certificates"
+  route-planner:
+    domain_guardrail_patterns:
+      - "do not optimise the route by guesswork"
+      - "solver output is unavailable"
+      - "truck-specific restrictions"
+    output_patterns:
+      - "vrp_request"
+      - "vrp_result"
+      - "driver_run_sheet"
+      - "exceptions_list"
+    intake_patterns:
+      - "depot start and end points"
+      - "delivery or pickup stops"
+      - "vehicle capacities"
+      - "priority stops and hard deadlines"
+  fatigue-check:
+    domain_guardrail_patterns:
+      - "do not guarantee compliance"
+      - "risk screening and evidence support only"
+      - "full work and break pattern"
+    output_patterns:
+      - "fatigue_risk"
+      - "risk_summary"
+      - "clarification_questions"
+      - "mitigation_checklist"
+    intake_patterns:
+      - "last shift finish time"
+      - "proposed next shift start time"
+      - "full break pattern"
+      - "recent shift history"
+  defect-report:
+    domain_guardrail_patterns:
+      - "do not diagnose faults beyond triage language"
+      - "safety-critical defects"
+      - "reviewed before dispatch"
+    output_patterns:
+      - "work_order"
+      - "priority_summary"
+      - "parts_checklist"
+      - "operations_impact_note"
+    intake_patterns:
+      - "vehicle id"
+      - "defect description"
+      - "warning lights or alarms"
+      - "safe to move to depot"
+  service-alerts:
+    domain_guardrail_patterns:
+      - "do not overstate certainty"
+      - "passenger alerts short and factual"
+      - "confirm service ids"
+    output_patterns:
+      - "service_alert"
+      - "passenger_alert"
+      - "driver_instruction"
+      - "internal_log_note"
+    intake_patterns:
+      - "route or service id"
+      - "affected stops"
+      - "start time"
+      - "expected duration"
+  audit-pack:
+    domain_guardrail_patterns:
+      - "flag outdated or unverified documents"
+      - "ask for confirmation before including sensitive records"
+      - "redaction checklist"
+    output_patterns:
+      - "evidence_pack"
+      - "pack_index"
+      - "gap_list"
+      - "redaction_checklist"
+    intake_patterns:
+      - "requirement list"
+      - "policies and sops"
+      - "training and competency records"
+      - "known sensitive categories"
+  weekly-report:
+    domain_guardrail_patterns:
+      - "confirm kpi definitions before comparing results"
+      - "separate observed trends from suggested causes"
+      - "always include a data-quality section"
+    output_patterns:
+      - "ops_report"
+      - "weekly_report"
+      - "top_issues"
+      - "recommended_actions"
+    intake_patterns:
+      - "reporting period"
+      - "definition of `late`"
+      - "delay, dwell, and return data"
+      - "split by customer, route, or depot"

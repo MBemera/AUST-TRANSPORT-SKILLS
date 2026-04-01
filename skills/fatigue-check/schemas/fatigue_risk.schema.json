@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fatigue Risk",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "risk_level",
+    "risk_factors",
+    "missing_information",
+    "mitigations",
+    "human_review_required"
+  ],
+  "properties": {
+    "risk_level": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "unknown"]
+    },
+    "risk_factors": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "missing_information": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "mitigations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "human_review_required": {
+      "type": "boolean"
+    }
+  }
+}

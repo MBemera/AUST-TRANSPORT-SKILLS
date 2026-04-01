@@ -1,0 +1,59 @@
+id: incident-help
+version: 0.1.0
+priority: P0
+owner: safety
+domains:
+  - whs
+  - incident-management
+personas:
+  - depot-manager
+  - safety-officer
+  - supervisor
+data_sensitivity: high
+human_review_required: true
+runtime_settings:
+  model_temperature:
+    default: 0.1
+    recommended_range: "0.0-0.2"
+  redaction_mode:
+    default: full_sensitive
+    allowed:
+      - "off"
+      - "names_only"
+      - "full_sensitive"
+  answer_validation_mode:
+    default: tool_required_when_available
+    allowed:
+      - "tool_required_when_available"
+      - "user_supplied_only_when_no_tool"
+      - "manual_review_only"
+  external_action_mode:
+    default: draft_only
+    allowed:
+      - "none"
+      - "draft_only"
+      - "confirmed_only"
+security_controls:
+  - minimum_necessary_data
+  - low_temperature_default
+  - redact_sensitive_when_requested
+  - validate_current_information_with_tools
+  - never_guess_current_information
+  - regulator_check_required
+  - human_review_required
+  - draft_only_external_actions
+outputs:
+  - incident_report_json
+  - notifiable_screen
+  - evidence_checklist
+  - stakeholder_draft
+required_inputs:
+  - incident_time
+  - incident_location
+  - incident_description
+  - people_involved
+  - actions_taken
+success_metrics:
+  - incident_report_completeness
+  - safety_team_rework_rate
+  - missing_field_rate
