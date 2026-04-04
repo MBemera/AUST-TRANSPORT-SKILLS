@@ -1,47 +1,41 @@
 # Australian Transport Skills
 
-Simple prompt packs for Australian transport businesses to use in ChatGPT and Claude.
+Prompt packs for Australian transport businesses. Copy, paste into ChatGPT or Claude, answer the questions, review the output.
 
 ## How to use
 
-1. Download one skill folder from `skills/`.
-2. Open `PASTE-THIS.md`.
-3. Copy the block.
-4. Paste it into ChatGPT or Claude.
-5. Answer the questions.
-6. Review the draft before you use it.
+1. Open a skill file from `skills/`
+2. Copy the text inside the code block
+3. Paste it into ChatGPT or Claude
+4. Answer the questions it asks
+5. Review the draft before using it
 
-## Start with these folders
+## Skills
 
-- `delivery-updates`
-- `incident-help`
-- `safety-risk-brief`
-- `permit-pack`
-- `tender-helper`
-- `route-planner`
-- `fatigue-check`
-- `defect-report`
-- `service-alerts`
-- `audit-pack`
-- `weekly-report`
+| Skill | What it does |
+|-------|-------------|
+| [delivery-updates](skills/delivery-updates.md) | ETA and delay messages for customers |
+| [incident-help](skills/incident-help.md) | Incident report and notifiable screening |
+| [safety-risk-brief](skills/safety-risk-brief.md) | CoR risk brief and toolbox talk outline |
+| [permit-pack](skills/permit-pack.md) | OSOM permit precheck and route notes |
+| [tender-helper](skills/tender-helper.md) | Tender compliance matrix and evidence gaps |
+| [route-planner](skills/route-planner.md) | Last-mile route optimisation inputs |
+| [fatigue-check](skills/fatigue-check.md) | Roster fatigue risk screening |
+| [defect-report](skills/defect-report.md) | Defect triage and work order draft |
+| [service-alerts](skills/service-alerts.md) | Passenger disruption messages |
+| [audit-pack](skills/audit-pack.md) | Audit evidence pack and gap list |
+| [weekly-report](skills/weekly-report.md) | Weekly KPI summary and actions |
 
-## Safety defaults
+## Safety rules
 
-- `model_temperature: 0.1`
-- `redaction_mode: names_only`
-- `answer_validation_mode: tool_required_when_available`
-- `external_action_mode: draft_only`
+- All outputs are drafts. Review before use.
+- The AI does not guess facts. Missing info is flagged.
+- Names are replaced with placeholders like [DRIVER_1].
+- Nothing is sent or submitted without your approval.
+- This is decision support, not legal or compliance advice.
 
-## Important rules
+See [SECURITY.md](SECURITY.md) for full details.
 
-- Do not guess facts.
-- If a current fact cannot be verified, treat it as unverified.
-- Keep actions as drafts until a person approves them.
-- Redact names and sensitive details when they are not needed.
+## References
 
-## Guides
-
-- [EASY-SETUP.md](EASY-SETUP.md)
-- [USER-GUIDE.md](USER-GUIDE.md)
-- [skills/README.md](skills/README.md)
-- [SECURITY.md](SECURITY.md)
+The `references/compliance/` folder has Australian transport compliance summaries (NHVR, WHS, privacy, HVNL reform) used as background for the skills.
